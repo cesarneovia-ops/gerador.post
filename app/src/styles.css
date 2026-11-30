@@ -63,3 +63,34 @@ body { margin: 0; background: var(--ui-fundo); color: var(--ui-texto); font-fami
 .slide__rodape div { display: flex; flex-direction: column; gap: 4px; }
 .slide__rodape strong { color: var(--slide-texto); font-weight: 700; }
 .slide__pagina { font-weight: 700; color: var(--slide-texto); }
+
+/* Abas e gerador */
+.app__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.sair { background: none; border: 1px solid var(--ui-borda); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.abas { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--ui-borda); overflow-x: auto; }
+.abas button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font-weight: 600; color: #555; cursor: pointer; white-space: nowrap; }
+.abas button[aria-selected="true"] { color: var(--ui-texto); border-bottom-color: var(--slide-marca); }
+.gerador { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .gerador { grid-template-columns: 1fr; } }
+.opcoes { border: 0; padding: 0; margin: 0 0 10px; display: flex; gap: 14px; flex-wrap: wrap; }
+.opcoes legend { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.opcoes label { font-size: 14px; cursor: pointer; }
+.opcoes .desabilitado { opacity: .45; cursor: not-allowed; }
+.dica { font-size: 12px; color: #666; margin: 4px 0 10px; }
+.painel .tema { height: 200px; font: 14px/1.45 system-ui, sans-serif; }
+.confirmacao { display: flex; gap: 8px; font-size: 13px; font-weight: 400 !important; margin: 6px 0; line-height: 1.35; }
+.login { max-width: 420px; display: flex; flex-direction: column; gap: 8px; position: static; }
+.login input, .login button { padding: 10px; border-radius: 6px; border: 1px solid var(--ui-borda); font-size: 15px; }
+.login button { background: var(--slide-fundo); color: #fff; border: 0; font-weight: 600; cursor: pointer; }
+.resultado h2 { font-size: 16px; margin: 0 0 10px; }
+.angulos { display: grid; gap: 10px; margin-bottom: 16px; }
+.angulo { background: var(--ui-painel); border: 1px solid var(--ui-borda); border-radius: 8px; padding: 12px; }
+.angulo__tipo { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a1014; }
+.angulo__gancho { font-weight: 600; white-space: pre-line; margin: 6px 0; }
+.angulo__resumo { font-size: 14px; color: #444; margin: 0 0 10px; }
+.angulo button, .final .acoes button { padding: 8px 12px; border: 0; border-radius: 6px; background: var(--slide-fundo); color: #fff; font-weight: 600; cursor: pointer; }
+.angulo button:disabled { opacity: .4; cursor: not-allowed; }
+.final { background: var(--ui-painel); border: 1px solid var(--ui-borda); border-radius: 8px; padding: 12px; }
+.final__texto { white-space: pre-wrap; font: 15px/1.5 system-ui, sans-serif; background: #fafafa; padding: 12px; border-radius: 6px; margin: 10px 0 4px; }
+.pendencias { font-size: 13px; background: #fff7e6; border-left: 3px solid var(--ui-aviso); padding: 8px 10px; margin: 8px 0; }
+.pendencias ul { margin: 4px 0 0; padding-left: 18px; }
