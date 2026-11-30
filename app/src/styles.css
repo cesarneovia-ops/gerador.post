@@ -1,10 +1,14 @@
-/* Identidade visual provisória: trocar estas variáveis pelas cores/fontes oficiais. */
+/* Identidade visual: Design System Nutrimax (tema escuro).
+   Fonte: artifact "Nutrimax" (tokens.json). Barlow substitui DIN, como no guia. */
 :root {
-  --slide-fundo: #0f1b2d;
-  --slide-texto: #f4f6f8;
-  --slide-suave: #a9b4c2;
-  --slide-acento: #f2b134;
-  --slide-fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --slide-fundo: #231f20;        /* black-nutrimax */
+  --slide-texto: #ffffff;        /* white */
+  --slide-suave: #b4b2b1;        /* ink-muted (escuro) */
+  --slide-marca: #d71920;        /* red-nutrimax: pill, check, faixa */
+  --slide-sobre-marca: #ffffff;  /* on-brand */
+  --slide-acento: #f68f10;       /* accent: UMA palavra de destaque no escuro */
+  --slide-linha: #3a3637;        /* border (escuro) */
+  --slide-fonte: 'Barlow', 'DIN Pro', 'Arial Narrow', sans-serif;
 
   --ui-fundo: #f5f6f8;
   --ui-painel: #ffffff;
@@ -42,19 +46,20 @@ body { margin: 0; background: var(--ui-fundo); color: var(--ui-texto); font-fami
 .previa__moldura { overflow: hidden; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.15); flex: none; }
 
 /* Slide em tamanho real (1080x1350); a prévia apenas escala. */
-.slide { position: relative; display: flex; flex-direction: column; padding: 96px 88px 72px; background: var(--slide-fundo); color: var(--slide-texto); font-family: var(--slide-fonte); overflow: hidden; }
-.slide__tag { align-self: flex-start; font-size: 26px; font-weight: 700; letter-spacing: .12em; color: var(--slide-fundo); background: var(--slide-acento); padding: 10px 20px; border-radius: 6px; }
+.slide { position: relative; display: flex; flex-direction: column; padding: 96px 64px 64px; background: var(--slide-fundo); color: var(--slide-texto); font-family: var(--slide-fonte); overflow: hidden; }
+.slide::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 12px; background: var(--slide-marca); }
+.slide__tag { align-self: flex-start; font-size: 24px; font-weight: 700; letter-spacing: .16em; color: var(--slide-sobre-marca); background: var(--slide-marca); padding: 12px 28px; border-radius: 9999px; }
 .slide__conteudo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
-.slide__titulo { margin: 0; font-size: 76px; line-height: 1.1; font-weight: 800; }
-.slide--capa .slide__titulo { font-size: 104px; }
-.slide--cta .slide__titulo { font-size: 72px; }
-.slide__corpo { margin: 0; font-size: 42px; line-height: 1.4; color: var(--slide-suave); }
-.slide--capa .slide__corpo { font-size: 46px; }
+.slide__titulo { margin: 0; font-size: 80px; line-height: 1; font-weight: 700; }
+.slide--capa .slide__titulo { font-size: 112px; line-height: .95; }
+.slide--cta .slide__titulo { font-size: 68px; line-height: 1.05; font-weight: 500; }
+.slide__corpo { margin: 0; font-size: 42px; line-height: 1.4; font-weight: 500; color: var(--slide-suave); }
+.slide--capa .slide__corpo { font-size: 46px; font-weight: 300; }
 .destaque { color: var(--slide-acento); }
-.slide__itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px; font-size: 44px; line-height: 1.3; }
-.slide__itens li { display: flex; gap: 24px; }
-.slide__check { color: var(--slide-acento); font-weight: 800; }
-.slide__rodape { display: flex; justify-content: space-between; align-items: flex-end; font-size: 28px; color: var(--slide-suave); border-top: 2px solid rgba(255,255,255,.15); padding-top: 28px; }
+.slide__itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px; font-size: 44px; line-height: 1.3; font-weight: 500; }
+.slide__itens li { display: flex; gap: 24px; align-items: flex-start; }
+.slide__check { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-top: 2px; border-radius: 50%; background: var(--slide-marca); color: var(--slide-sobre-marca); font-size: 32px; font-weight: 700; }
+.slide__rodape { display: flex; justify-content: space-between; align-items: flex-end; font-size: 28px; color: var(--slide-suave); border-top: 2px solid var(--slide-linha); padding-top: 28px; }
 .slide__rodape div { display: flex; flex-direction: column; gap: 4px; }
-.slide__rodape strong { color: var(--slide-texto); }
-.slide__pagina { font-weight: 700; }
+.slide__rodape strong { color: var(--slide-texto); font-weight: 700; }
+.slide__pagina { font-weight: 700; color: var(--slide-texto); }
