@@ -1,6 +1,6 @@
 # Renderizador de carrossel
 
-Transforma o JSON de carrossel gerado no projeto Claude em PDF (LinkedIn) e PNGs 1080×1350 (Instagram). Roda só no navegador.
+Gera posts, artigos e carrosséis com a Claude API (aba "Gerar texto", requer login; ver `../docs/implantacao.md`) e renderiza carrosséis em PDF (LinkedIn) e PNGs 1080×1350 (Instagram) direto no navegador.
 
 ```bash
 cd app
