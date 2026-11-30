@@ -6,11 +6,11 @@ const json = (o: unknown) => JSON.stringify(o);
 const clone = () => JSON.parse(json(EXEMPLO));
 
 describe('validar', () => {
-  it('aceita o exemplo, com avisos apenas para placeholders de autor', () => {
+  it('aceita o exemplo, com aviso apenas para o handle ainda não preenchido', () => {
     const r = validar(json(EXEMPLO));
     expect(r.carrossel).not.toBeNull();
     expect(r.achados.filter((a) => a.severidade === 'erro')).toEqual([]);
-    expect(r.achados.map((a) => a.local)).toEqual(['autor_nome', 'autor_handle']);
+    expect(r.achados.map((a) => a.local)).toEqual(['autor_handle']);
   });
 
   it('rejeita JSON inválido', () => {

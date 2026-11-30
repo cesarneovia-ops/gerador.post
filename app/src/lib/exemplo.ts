@@ -3,7 +3,7 @@
 export const EXEMPLO = {
   titulo_projeto: 'Reunião sem dono',
   tema_pilar: 'Gestão',
-  autor_nome: '[PREENCHER: Seu Nome]',
+  autor_nome: 'César Rodrigues',
   autor_handle: '[PREENCHER: @seuhandle]',
   slides: [
     { numero: 1, tipo: 'capa', tag: 'GESTÃO', titulo: 'Sua reunião não tem **dono**', corpo: 'Três ajustes que cortam retrabalho entre áreas.' },
