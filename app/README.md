@@ -1,0 +1,23 @@
+# Renderizador de carrossel
+
+Transforma o JSON de carrossel gerado no projeto Claude em PDF (LinkedIn) e PNGs 1080×1350 (Instagram). Roda só no navegador.
+
+```bash
+cd app
+npm install
+npm run dev      # app local
+npm test         # regras do schema
+npm run build    # dist/ estático
+```
+
+1. No projeto Claude, peça o carrossel "em formato JSON".
+2. Cole o JSON no app. Erros bloqueiam a exportação; avisos (limite de palavras, placeholders `[PREENCHER]`) não bloqueiam.
+3. Baixe o PDF ou os PNGs.
+
+## Decisões
+
+- **Sem LLM, sem backend, sem login.** A geração fica no projeto Claude, que concentra as regras de tom. Nada sai do navegador.
+- **Limites editoriais** em `src/lib/schema.ts` (`LIMITES`): 7–9 slides, título ≤ 6 palavras (capa ≤ 8), corpo 15–25 palavras. O corpo 15–25 é proposta ainda **não confirmada**.
+- **Identidade visual provisória** em `src/styles.css` (variáveis `--slide-*`).
+- `**destaque**` vira texto colorido sem HTML injetado: o JSON colado não executa código.
+- PDF com JPEG 92% (~0,5 MB para 9 slides); PNG puro gerava ~50 MB.
