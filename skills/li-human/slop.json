@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "note": "Lexicon used by humanize.py and detect.py. Replacements are plain-English and keep the sentence grammatical. Edit freely - it is meant to be yours.",
+  "version": "1.1",
+  "note": "Lexicon used by humanize.py and detect.py. Replacements are plain-English and keep the sentence grammatical. Edit freely - it is meant to be yours. Entradas com family \"pt-br\" e ids \"pt-*\" cobrem a lista negra em português do projeto.",
   "invisible": [
     {
       "cp": "U+200B",
@@ -550,6 +550,36 @@
       "find": "it is worth noting that",
       "replace": "note that",
       "family": "connectives"
+    },
+    {
+      "find": "sinergia",
+      "replace": "colaboração",
+      "family": "pt-br"
+    },
+    {
+      "find": "alavancar",
+      "replace": "aumentar",
+      "family": "pt-br"
+    },
+    {
+      "find": "potencializar",
+      "replace": "aumentar",
+      "family": "pt-br"
+    },
+    {
+      "find": "ressignificar",
+      "replace": "rever",
+      "family": "pt-br"
+    },
+    {
+      "find": "empoderar",
+      "replace": "dar autonomia a",
+      "family": "pt-br"
+    },
+    {
+      "find": "outrossim",
+      "replace": "além disso",
+      "family": "pt-br"
     }
   ],
   "phrases": [
@@ -712,6 +742,36 @@
       "find": "who's with me",
       "replace": "",
       "family": "closers"
+    },
+    {
+      "find": "pensar fora da caixa",
+      "replace": "testar outra abordagem",
+      "family": "pt-br"
+    },
+    {
+      "find": "virada de chave",
+      "replace": "mudança",
+      "family": "pt-br"
+    },
+    {
+      "find": "ecossistema inovador",
+      "replace": "rede de parceiros",
+      "family": "pt-br"
+    },
+    {
+      "find": "nos dias de hoje",
+      "replace": "hoje",
+      "family": "pt-br"
+    },
+    {
+      "find": "no dia a dia corporativo",
+      "replace": "na rotina",
+      "family": "pt-br"
+    },
+    {
+      "find": "alavancar resultados",
+      "replace": "melhorar resultados",
+      "family": "pt-br"
     }
   ],
   "structures": [
@@ -780,6 +840,36 @@
       "regex": "(?i)\\b(?:agree\\?|thoughts\\?|who else\\b|am i wrong\\?)\\s*$",
       "name": "Reflex engagement bait",
       "fix": "Ask a question only you could ask, about the specific thing above it."
+    },
+    {
+      "id": "pt-abertura-cliche",
+      "regex": "(?im)^\\s*(?:no mundo corporativo atual|vivemos em uma era|você já parou para pensar|em um mercado cada vez mais competitivo|no cenário atual)\\b",
+      "name": "Abertura clichê (lista negra do projeto)",
+      "fix": "Corte a abertura. Comece pelo fato, número ou tensão concreta."
+    },
+    {
+      "id": "pt-buzzword",
+      "regex": "(?i)\\b(?:disruptiv[oa]s?|mindset(?: vencedor)?|protagonismo|protagonista|game changer|inovador(?:a|es|as)?)\\b",
+      "name": "Jargão da lista negra (disruptivo, mindset, protagonismo...)",
+      "fix": "Troque pelo efeito concreto: o que mudou, quanto, para quem."
+    },
+    {
+      "id": "pt-cta-generico",
+      "regex": "(?im)^\\s*(?:e você,? o que acha\\??|o que vocês acham\\??|concorda\\??|comenta aí\\.?|deixe nos comentários\\.?)\\s*$",
+      "name": "Fechamento genérico (\"O que você acha?\")",
+      "fix": "Feche com uma pergunta específica que só outro líder com experiência real responderia."
+    },
+    {
+      "id": "pt-coach",
+      "regex": "(?i)\\b(?:saia da zona de conforto|acredite no seu potencial|o sucesso é|nunca desista|você é capaz)\\b",
+      "name": "Tom de coach / autoajuda",
+      "fix": "Substitua por um aprendizado ou método concreto."
+    },
+    {
+      "id": "pt-muleta",
+      "regex": "(?i)\\b(?:o\\s+segredo\\s+que\\s+ninguém\\s+te\\s+conta|vale\\s+ressaltar\\s+que|é\\s+importante\\s+destacar\\s+que|é\\s+importante\\s+ressaltar\\s+que|cabe\\s+destacar\\s+que|sem\\s+sombra\\s+de\\s+dúvidas)\\b",
+      "name": "Muleta de transição (\"vale ressaltar que\"...)",
+      "fix": "Apague a muleta e reescreva o início da frase com o próprio fato."
     }
   ]
 }

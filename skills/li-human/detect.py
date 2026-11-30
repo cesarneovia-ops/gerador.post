@@ -33,11 +33,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
 
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
-WORD_RE = re.compile(r"[A-Za-z']+")
+# Unicode letters, so accented Portuguese words count as one word.
+WORD_RE = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)*")
 CONTRACTIONS = re.compile(r"\b\w+'(?:s|t|re|ve|ll|d|m)\b", re.IGNORECASE)
 PRONOUNS = re.compile(r"\b(i|me|my|mine|we|us|our|you|your)\b", re.IGNORECASE)
+PRONOUNS_PT = re.compile(
+    r"\b(eu|me|meu|minha|meus|minhas|mim|n[oó]s|nos|nosso|nossa|nossos|nossas|"
+    r"voc[eê]|voc[eê]s|seu|sua|seus|suas|te|teu|tua|a gente)\b", re.IGNORECASE)
+PT_MARKERS = re.compile(r"\b(que|n[aã]o|para|uma|com|mais|como|isso|est[aá]|s[aã]o)\b", re.IGNORECASE)
 NUMBERS = re.compile(r"\b\d[\d,.]*%?\b|\$\d")
-PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}\b", re.MULTILINE)
+
+
+def is_portuguese(text):
+    """Cheap language guess: share of common Portuguese function words."""
+    w = WORD_RE.findall(text)
+    return bool(w) and len(PT_MARKERS.findall(text)) / len(w) >= 0.08
 
 
 def clamp(n):
@@ -124,8 +135,9 @@ def check_voice(text, lex):
     if len(w) < 25:
         return 50.0, "too short to judge"
     per100 = 100 / len(w)
+    pt = is_portuguese(text)
     contractions = len(CONTRACTIONS.findall(text)) * per100
-    person = len(PRONOUNS.findall(text)) * per100
+    person = len((PRONOUNS_PT if pt else PRONOUNS).findall(text)) * per100
     tells = 0
     names = []
     for s in lex["structures"]:
@@ -138,14 +150,24 @@ def check_voice(text, lex):
             names.append(s["id"])
     bullets = [len(b.split()) for b in re.findall(r"(?m)^\s*[-*•]\s+(.+)$", text)]
     uniform = (len(bullets) >= 3 and statistics.pstdev(bullets) < 1.6)
-    score = (scale(contractions, human=3.0, machine=0.0) * 0.35
-             + scale(person, human=8.0, machine=1.0) * 0.35
-             + clamp(100 - tells * 22) * 0.30)
+    if pt:
+        # Written Portuguese has no contractions in the English sense; weigh
+        # person and structural tells instead of punishing every PT draft.
+        score = (scale(person, human=6.0, machine=1.0) * 0.55
+                 + clamp(100 - tells * 22) * 0.45)
+    else:
+        score = (scale(contractions, human=3.0, machine=0.0) * 0.35
+                 + scale(person, human=8.0, machine=1.0) * 0.35
+                 + clamp(100 - tells * 22) * 0.30)
     if uniform:
         score -= 12
         names.append("uniform-bullets")
-    detail = (f"{contractions:.1f} contractions, {person:.1f} personal pronouns "
-              f"per 100 words, {tells} structural tell(s)")
+    if pt:
+        detail = (f"[pt] {person:.1f} personal pronouns per 100 words, "
+                  f"{tells} structural tell(s)")
+    else:
+        detail = (f"{contractions:.1f} contractions, {person:.1f} personal pronouns "
+                  f"per 100 words, {tells} structural tell(s)")
     if names:
         detail += " [" + ", ".join(names[:4]) + "]"
     return clamp(score), detail

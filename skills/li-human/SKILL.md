@@ -25,6 +25,15 @@ plain-English replacements, 17 invisible character classes, 11 typographic
 substitutions, and 11 structural tells. It is meant to be edited. If the user
 has a word they always use that the lexicon strips, remove it from the file.
 
+## Português (PT-BR)
+
+`slop.json` também cobre a lista negra do projeto em português: trocas seguras
+(família `pt-br`, ex.: "sinergia" -> "colaboração") e sinais para reescrita
+manual (ids `pt-*`: aberturas clichê, jargão, muletas, tom de coach, CTA
+genérico). `detect.py` detecta texto em português e, no VOICE, troca o peso
+das contrações (inexistentes no PT escrito) por pronomes pessoais em PT.
+BURSTINESS e SPECIFICITY seguem os mesmos limiares do inglês.
+
 ## What gets fixed automatically
 
 **1. Invisible characters.** Zero-width spaces and joiners, word joiners,
