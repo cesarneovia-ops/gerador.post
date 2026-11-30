@@ -1,0 +1,65 @@
+/* Identidade visual: Design System Nutrimax (tema escuro).
+   Fonte: artifact "Nutrimax" (tokens.json). Barlow substitui DIN, como no guia. */
+:root {
+  --slide-fundo: #231f20;        /* black-nutrimax */
+  --slide-texto: #ffffff;        /* white */
+  --slide-suave: #b4b2b1;        /* ink-muted (escuro) */
+  --slide-marca: #d71920;        /* red-nutrimax: pill, check, faixa */
+  --slide-sobre-marca: #ffffff;  /* on-brand */
+  --slide-acento: #f68f10;       /* accent: UMA palavra de destaque no escuro */
+  --slide-linha: #3a3637;        /* border (escuro) */
+  --slide-fonte: 'Barlow', 'DIN Pro', 'Arial Narrow', sans-serif;
+
+  --ui-fundo: #f5f6f8;
+  --ui-painel: #ffffff;
+  --ui-texto: #1b1f24;
+  --ui-borda: #d9dde3;
+  --ui-erro: #b42318;
+  --ui-aviso: #8a5a00;
+  --ui-ok: #1a7f37;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ui-fundo); color: var(--ui-texto); font-family: system-ui, sans-serif; }
+
+.app { max-width: 1280px; margin: 0 auto; padding: 16px; }
+.app__topo h1 { margin: 0 0 4px; font-size: 22px; }
+.app__topo p { margin: 0 0 16px; color: #555; }
+.app__grade { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .app__grade { grid-template-columns: 1fr; } }
+
+.painel { background: var(--ui-painel); border: 1px solid var(--ui-borda); border-radius: 8px; padding: 12px; position: sticky; top: 16px; }
+.painel label { font-weight: 600; font-size: 14px; }
+.painel textarea { width: 100%; height: 360px; margin-top: 6px; font: 12px/1.4 ui-monospace, monospace; border: 1px solid var(--ui-borda); border-radius: 6px; padding: 8px; resize: vertical; }
+.acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.acoes button { flex: 1; padding: 10px; border: 0; border-radius: 6px; background: var(--slide-fundo); color: #fff; font-weight: 600; cursor: pointer; }
+.acoes button:disabled { opacity: .4; cursor: not-allowed; }
+.status { font-size: 13px; margin: 8px 0 0; }
+.status--erro { color: var(--ui-erro); }
+.achados { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; max-height: 240px; overflow: auto; }
+.achado { padding: 6px 8px; border-left: 3px solid; margin-bottom: 4px; background: #fafafa; }
+.achado--erro { border-color: var(--ui-erro); color: var(--ui-erro); }
+.achado--aviso { border-color: var(--ui-aviso); color: var(--ui-aviso); }
+.achado--ok { border-color: var(--ui-ok); color: var(--ui-ok); }
+
+.previa { display: flex; flex-wrap: wrap; gap: 12px; }
+.previa__moldura { overflow: hidden; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.15); flex: none; }
+
+/* Slide em tamanho real (1080x1350); a prévia apenas escala. */
+.slide { position: relative; display: flex; flex-direction: column; padding: 96px 64px 64px; background: var(--slide-fundo); color: var(--slide-texto); font-family: var(--slide-fonte); overflow: hidden; }
+.slide::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 12px; background: var(--slide-marca); }
+.slide__tag { align-self: flex-start; font-size: 24px; font-weight: 700; letter-spacing: .16em; color: var(--slide-sobre-marca); background: var(--slide-marca); padding: 12px 28px; border-radius: 9999px; }
+.slide__conteudo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+.slide__titulo { margin: 0; font-size: 80px; line-height: 1; font-weight: 700; }
+.slide--capa .slide__titulo { font-size: 112px; line-height: .95; }
+.slide--cta .slide__titulo { font-size: 68px; line-height: 1.05; font-weight: 500; }
+.slide__corpo { margin: 0; font-size: 42px; line-height: 1.4; font-weight: 500; color: var(--slide-suave); }
+.slide--capa .slide__corpo { font-size: 46px; font-weight: 300; }
+.destaque { color: var(--slide-acento); }
+.slide__itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px; font-size: 44px; line-height: 1.3; font-weight: 500; }
+.slide__itens li { display: flex; gap: 24px; align-items: flex-start; }
+.slide__check { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-top: 2px; border-radius: 50%; background: var(--slide-marca); color: var(--slide-sobre-marca); font-size: 32px; font-weight: 700; }
+.slide__rodape { display: flex; justify-content: space-between; align-items: flex-end; font-size: 28px; color: var(--slide-suave); border-top: 2px solid var(--slide-linha); padding-top: 28px; }
+.slide__rodape div { display: flex; flex-direction: column; gap: 4px; }
+.slide__rodape strong { color: var(--slide-texto); font-weight: 700; }
+.slide__pagina { font-weight: 700; color: var(--slide-texto); }
